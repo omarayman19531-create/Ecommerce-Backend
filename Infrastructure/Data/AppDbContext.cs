@@ -1,14 +1,16 @@
-﻿using Microsoft.EntityFrameworkCore;
-using ecomerce.domain.entity;
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using ecomerce.domain.entity.identity;
-using Microsoft.AspNetCore.Identity;
+﻿using ecomerce.domain.entity;
 using ecomerce.domain.entity.cart;
+using ecomerce.domain.entity.identity;
+//using ecomerce.domain.entity.identity;
 using ecomerce.infrsutractor.repostry.cart;
-
+using ecommerce.application.dto.Identity;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Identity.Client;
 namespace ecomerce.infrsutractor.Data
 {
- public  class AppDbContext : IdentityDbContext<AppUser>
+    public class AppDbContext : IdentityDbContext<AppUser>
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
@@ -19,7 +21,7 @@ namespace ecomerce.infrsutractor.Data
         public DbSet<RefreshToken> refreshTokens { get; set; }
         public DbSet<payment> payment { get; set; }
         public DbSet<Achive> checkoutachives { get; set; }
-
+        public DbSet<rsetpassowerd> rset { get; set; } 
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

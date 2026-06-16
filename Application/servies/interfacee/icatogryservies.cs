@@ -12,7 +12,7 @@ namespace ecommerce.application.servies.interfacee
     public interface icatogryservies
     {
         Task<IEnumerable<GetCatogry>> GetallAsync();
-        Task<IEnumerable<GetCatogry>> GetByIdAsync(Guid id);
+        Task<GetCatogry> GetByIdAsync(Guid id);
         Task<serviesresponce> addasynac(createcatogry create);
         Task<serviesresponce> updateasynac(updatecatogry update);
         Task<serviesresponce> dletaeasync(Guid id);

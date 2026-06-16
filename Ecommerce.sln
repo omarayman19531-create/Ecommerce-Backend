@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.13.35818.85
+# Visual Studio Version 18
+VisualStudioVersion = 18.6.11822.322
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApplicationapi2", "WebApplicationapi2\WebApplicationapi2.csproj", "{0448E3D6-D995-4C62-AAB7-15776D3DA986}"
 EndProject
@@ -10,6 +10,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ecommerce.application", "Application\ecommerce.application.csproj", "{80B0064A-9BCF-D22E-0123-382BAD16B2D5}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ecomerce.infrsutractor", "Infrastructure\ecomerce.infrsutractor.csproj", "{EC88BCDA-A0B4-0945-7AA6-5A4CDEF42F20}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestProject1", "TestProject1\TestProject1.csproj", "{47CDBBA8-485D-466B-9434-DCA6C2CED4AB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -33,6 +35,10 @@ Global
 		{EC88BCDA-A0B4-0945-7AA6-5A4CDEF42F20}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EC88BCDA-A0B4-0945-7AA6-5A4CDEF42F20}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EC88BCDA-A0B4-0945-7AA6-5A4CDEF42F20}.Release|Any CPU.Build.0 = Release|Any CPU
+		{47CDBBA8-485D-466B-9434-DCA6C2CED4AB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{47CDBBA8-485D-466B-9434-DCA6C2CED4AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{47CDBBA8-485D-466B-9434-DCA6C2CED4AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{47CDBBA8-485D-466B-9434-DCA6C2CED4AB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

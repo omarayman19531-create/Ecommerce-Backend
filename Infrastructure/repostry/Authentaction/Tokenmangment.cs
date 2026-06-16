@@ -46,8 +46,8 @@ namespace ecomerce.infrsutractor.repostry.Authentaction
 
             var token = new JwtSecurityToken(
 
-                issuer: configuration["jwt:Issur"]!,
-                audience: configuration["jwt:audience"],
+                issuer: configuration["jwt:Issuer"]!,
+                audience: configuration["jwt:Audience"],
                 claims: claims,
                 expires: expiration,
                 signingCredentials: cred

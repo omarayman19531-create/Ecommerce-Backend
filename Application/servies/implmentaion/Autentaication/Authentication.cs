@@ -7,16 +7,18 @@ using ecommerce.application.servies.interfacee.Authantication;
 using ecommerce.application.servies.interfacee.Logging;
 using ecommerce.application.Validation.interfac;
 using FluentValidation;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Identity;
+using MimeKit;
+using System.Net.Mail;
+using System.Security.Claims;
+using System.Security.Cryptography;
+
 
 namespace ecommerce.application.servies.implmentaion.Autentaication
 {
     public class Authentication : IAuthentacionServies
     {
+        
         IUserMangment userMangment;
         ItokenMangment tokenMangment;
         IRoleMangment roleMangment;
@@ -25,7 +27,7 @@ namespace ecommerce.application.servies.implmentaion.Autentaication
         IValidator<CreateUser> createuservalid;
         IValidator<LoginUser> loginuservaild;
         IvalidationServies validationServies;
-
+        
 
 
         public Authentication( IUserMangment _userMangment,ItokenMangment _tokenMangment,
@@ -54,22 +56,42 @@ namespace ecommerce.application.servies.implmentaion.Autentaication
             if (!result)
                 return new serviesresponce(false,"email adress might be aleardy or accuer error");
             var _user = await userMangment.GetUserByEamil(map.Email);
-            var users = await userMangment.GetAllUser();
-            bool role = await roleMangment.AddUserRole(_user, users.Count()==0 ? "admin" : "user");
-            if(!role)
+            if (user == null)
             {
-                bool remove = await userMangment.RemoveUserByEamil(user.Email);
-                if(!remove)
+                return new serviesresponce(false, "not found");
+            }
+            else
+            {
+                if (user.Email.EndsWith("@company12.com"))
                 {
-                    logger.LogErrors ( new Exception($"faild to remove email as {user.Email}"), "error accuerd");
-                    return new serviesresponce(false, "daild to create account");
+                    bool role = await roleMangment.AddUserRole(_user, "Admin");
+                    if (!role)
+                    {
+                        bool remove = await userMangment.RemoveUserByEamil(user.Email);
+                        if (!remove)
+                        {
+                            logger.LogErrors(new Exception($"faild to remove email as {user.Email}"), "error accuerd");
+                            return new serviesresponce(false, "daild to create account");
+                        }
+                    }
+
+                }
+                else
+                {
+                    bool role = await roleMangment.AddUserRole(_user, "User");
+                    if (!role)
+                    {
+                        bool remove = await userMangment.RemoveUserByEamil(user.Email);
+                        if (!remove)
+                        {
+                            logger.LogErrors(new Exception($"faild to remove email as {user.Email}"), "error accuerd");
+                            return new serviesresponce(false, "daild to create account");
+                        }
+                    }
                 }
             }
+           
             return new serviesresponce(true, "succes to create account");
-
-
-
-
 
 
         }
@@ -111,8 +133,69 @@ namespace ecommerce.application.servies.implmentaion.Autentaication
             await tokenMangment.UpdateRefreshToken(userid, refreshtoken);
             return new LoginResponce(true, "success", refreshtoken, token);
 
+        }
+    public async Task<List<Claim>>getclaims(string token)
+        {
+            var x = tokenMangment.GetUserClaimFromToken(token);
+            return x;
+            
+        }
+        public async Task<serviesresponce> rsetpassowerd(string gemail)
+        {
+            var user = await userMangment.GetUserByEamil(gemail);
+            if (user == null)
+            {
+                return new serviesresponce(false, "not found");
+            }
+            string token = Guid.NewGuid().ToString("N");
+            var result =await userMangment.addrsettoken(token, user.Id.ToString());
+            if(result==false)
+            {
+                return new serviesresponce(false, "error");
+            }
+            var message = new MimeMessage();
+            message.From.Add(new MailboxAddress("MyEcommerce", "omarayman.19531@gmail.com"));
+            message.To.Add(MailboxAddress.Parse(gemail));
+            message.Subject = "change passowerd";
+            var bodybuilder = new BodyBuilder
+            {
+                TextBody = $"https://localhost:7167/api/Authenatication/token?userId={user.Id}&token={token}"
+            };
+            message.Body = bodybuilder.ToMessageBody();
+
+            using (var client = new MailKit.Net.Smtp.SmtpClient())
+            {
+                client.CheckCertificateRevocation = false;
+                await client.ConnectAsync("smtp.gmail.com", 587, MailKit.Security.SecureSocketOptions.StartTls);
+                await client.AuthenticateAsync("omarayman.19531@gmail.com", "wdar ecoj vtbt kzxv");
+                await client.SendAsync(message);
+                await client.DisconnectAsync(true);
+            }
+
+            return new serviesresponce(true, "sucess");
 
 
+        }
+
+        public async Task<bool> checktoken(string token)
+        {
+            var result =await userMangment.checktoken(token);
+            if(result==false)
+            {
+                return false;
+            }
+            return true;
+            
+        }
+
+        public async Task<serviesresponce> updatepassowerd(ResetPasswordRequest resetPasswordRequest)
+        {
+            var result = await userMangment.updatepassowerd(resetPasswordRequest.NewPassword, resetPasswordRequest.Token);
+            if(result==false)
+            {
+                return new serviesresponce(false, "failed to update passowerd");
+            }
+            return new serviesresponce(true, "sucess");
         }
     }
 }

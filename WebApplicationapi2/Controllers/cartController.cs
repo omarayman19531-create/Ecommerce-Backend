@@ -2,6 +2,7 @@
 using ecommerce.application.servies.interfacee.cart;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.Tasks;
 
 namespace WebApplicationapi2.Controllers
@@ -16,6 +17,8 @@ namespace WebApplicationapi2.Controllers
             checkservies=icheckservies;
         }
         [HttpPost("check")]
+        [EnableRateLimiting("retelimte1")]
+
         public async Task<IActionResult> checkout(checkout checkout)
         {
             if (!ModelState.IsValid)

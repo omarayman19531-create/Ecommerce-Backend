@@ -6,6 +6,7 @@ using ecommerce.application.dto.catogry;
 using ecommerce.application.dto.product;
 using ecommerce.application.servies.interfacee;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,13 +15,16 @@ using System.Threading.Tasks;
 
 namespace ecommerce.application.servies.implmentaion
 {
-    public class catogryservies(iGenraic<Catogry> genraic, IMapper mapper) : icatogryservies
+    
+    public class catogryservies(iGenraic<Catogry> genraic, IMapper mapper,IMemoryCache memoryCache) : icatogryservies
     {
         [HttpPost]
         public async Task<serviesresponce> addasynac(createcatogry create)
         {
             var mapeddata = mapper.Map<Catogry>(create);
             Catogry catogry = await genraic.addasynac(mapeddata);
+
+
             return new serviesresponce(true, "sucess")
            ;
         }
@@ -31,10 +35,11 @@ namespace ecommerce.application.servies.implmentaion
             return result ==true? new serviesresponce(true, "is dleated") :
                 new serviesresponce(false, "failed");
         }
-        [HttpDelete]
+        [HttpGet]
         public async Task<IEnumerable<GetCatogry>> GetallAsync()
         {
             var result = await genraic.GetallAsync();
+
             if (result==null)
             {
                 return [];
@@ -44,14 +49,11 @@ namespace ecommerce.application.servies.implmentaion
 
         }
         [HttpGet]
-        public async Task<IEnumerable<GetCatogry>> GetByIdAsync(Guid id)
+        public async Task<GetCatogry> GetByIdAsync(Guid id)
         {
             Catogry result = await genraic.GetByIdAsync(id);
-            if (result==null)
 
-                new serviesresponce(false, "not found");
-
-            return mapper.Map<IEnumerable<GetCatogry>>(result);
+            return mapper.Map<GetCatogry>(result);
 
 
         }
@@ -62,7 +64,9 @@ namespace ecommerce.application.servies.implmentaion
             var mapdata = mapper.Map<Catogry>(update);
             var result = await genraic.updateasynac(mapdata);
 
-            return new serviesresponce(true, "sucess update");
+            return result
+                ? new serviesresponce(true, "sucess update")
+                : new serviesresponce(false, "failed");
         }
     }
 }

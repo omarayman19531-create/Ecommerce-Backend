@@ -17,10 +17,18 @@ namespace ecomerce.infrsutractor.implmenapplogger
         {
             try
             {
+              if (cartproudct == null || !cartproudct.Any() || cart == null || !cart.Any())
+                {
+                    return new serviesresponce(false, "سلة المشتريات فارغة، لا يمكن إتمام الدفع.");
+                }
                 var listitem = new List<SessionLineItemOptions>();
                 foreach (var item in cartproudct)
                 {
                     var pQuantity = cart.FirstOrDefault(e => e.proudctid==item.Id);
+                    if (pQuantity == null)
+                    {
+                        continue;
+                    }
                     listitem.Add(new SessionLineItemOptions
                     {
                         Quantity=pQuantity!.Quantity,
@@ -45,7 +53,9 @@ namespace ecomerce.infrsutractor.implmenapplogger
                 }
                 var opation = new SessionCreateOptions // تجهيز الطلب 
                 {
-                    PaymentMethodTypes= ["usd"],
+                    
+                    PaymentMethodTypes = new List<string> { "card" },
+                    Mode = "payment",
                     LineItems=listitem,
                     SuccessUrl="https://localhost:7167/payment-sucess",
                     CancelUrl="https://localhost:7167/payment-cancel"

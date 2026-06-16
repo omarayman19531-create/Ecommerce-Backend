@@ -1,7 +1,10 @@
-﻿using ecommerce.application.dto.catogry;
+﻿using ecomerce.domain.entity;
+
+using ecommerce.application.dto.catogry;
 using ecommerce.application.dto.product;
 using ecommerce.application.servies.implmentaion;
 using ecommerce.application.servies.interfacee;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,9 +19,10 @@ namespace WebApplicationapi2.Controllers
         {
             proudcteservies=iproudcteservies;
             
+            
         }
         [HttpGet("getall")]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetAll(CancellationToken cancellation)
         {
             var data = await proudcteservies.GetallAsync();
             return data.Any() ? Ok(data) : NotFound(data);
@@ -27,7 +31,11 @@ namespace WebApplicationapi2.Controllers
         public async Task<IActionResult> GetSignal(Guid id)
         {
             var data = await proudcteservies.GetByIdAsync(id);
-            return data.Any() ? Ok(data) : NotFound(data);
+            if (data == null)
+            {
+                return NotFound();
+            }
+            return Ok(data);
         }
         [HttpPost("add")]
         public async Task<IActionResult> add(createproducts createproducts)
@@ -41,6 +49,8 @@ namespace WebApplicationapi2.Controllers
         }
 
         [HttpPut("update")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<IActionResult> update(updateproducts update)
         {
             if (!ModelState.IsValid)
@@ -51,6 +61,7 @@ namespace WebApplicationapi2.Controllers
             return result.Success ? Ok(result) : BadRequest(result);
         }
         [HttpDelete("dleate")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> dleate(Guid id)
         {
             var result = await proudcteservies.dletaeasync(id);

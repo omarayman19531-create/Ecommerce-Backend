@@ -1,8 +1,10 @@
 ﻿using ecommerce.application.dto;
 using ecommerce.application.dto.catogry;
 using ecommerce.application.servies.interfacee;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.Tasks;
 
 namespace WebApplicationapi2.Controllers
@@ -19,6 +21,7 @@ namespace WebApplicationapi2.Controllers
 
 
         [HttpGet("getall")]
+        [EnableRateLimiting("retelimte1")]
         public async Task<IActionResult> GetAll()
         {
             var data = await catogryservies.GetallAsync();
@@ -28,7 +31,11 @@ namespace WebApplicationapi2.Controllers
         public async Task<IActionResult> GetSignal(Guid id)
         {
             var data = await catogryservies.GetByIdAsync(id);
-            return data.Any() ? Ok(data) : NotFound(data);
+            if(data == null)
+            {
+                return NotFound();
+            }
+            return Ok(data);
         }
         [HttpPost("add")]
         public async Task<IActionResult> add(createcatogry createcatogry)
@@ -42,6 +49,8 @@ namespace WebApplicationapi2.Controllers
         }
 
         [HttpPut("update")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<IActionResult> update(updatecatogry update)
         {
             if (!ModelState.IsValid)
@@ -52,11 +61,14 @@ namespace WebApplicationapi2.Controllers
             return result.Success ? Ok(result) : BadRequest(result);
         }
         [HttpDelete("dleate")]
+        [Authorize(Roles = "Admin")]
+
         public async Task<IActionResult> dleate(Guid id)
         {
             var result = await catogryservies.dletaeasync(id);
             return result.Success ? Ok(result) : BadRequest(result);
         }
+      
 
 
     }

@@ -17,9 +17,9 @@ namespace ecomerce.domain.interfac.Authentaication
         Task<IEnumerable<AppUser?>> GetAllUser();
         Task<bool> RemoveUserByEamil(string email);
         Task<List<Claim>> GetUserclaims(string email);
+        Task<bool>addrsettoken(string Token,string Userid);
+        Task<bool> checktoken(string Token);
 
-
-
-
+        Task<bool> updatepassowerd(string passowerd, string token);
     }
 }

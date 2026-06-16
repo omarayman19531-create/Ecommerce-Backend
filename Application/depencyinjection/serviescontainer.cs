@@ -1,17 +1,18 @@
-﻿using ecommerce.application.mapping;
-using ecommerce.application.servies.implmentaion;
-using ecommerce.application.servies.interfacee;
-using Microsoft.Extensions.DependencyInjection;
-using FluentValidation;
-using ecommerce.application.Validation.Authentaication;
+﻿using ecomerce.domain.entity;
 using ecommerce.application.dto.Identity;
-using ecommerce.application.Validation.interfac;
-using ecommerce.application.Validation.implmention;
-using ecommerce.application.servies.interfacee.Authantication;
-using Microsoft.AspNetCore.Authentication;
+using ecommerce.application.mapping;
+using ecommerce.application.servies.implmentaion;
 using ecommerce.application.servies.implmentaion.Autentaication;
-using ecommerce.application.servies.interfacee.cart;
 using ecommerce.application.servies.implmentaion.cart;
+using ecommerce.application.servies.interfacee;
+using ecommerce.application.servies.interfacee.Authantication;
+using ecommerce.application.servies.interfacee.cart;
+using ecommerce.application.Validation.Authentaication;
+using ecommerce.application.Validation.implmention;
+using ecommerce.application.Validation.interfac;
+using FluentValidation;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace ecommerce.application.depencyinjection
 {
@@ -28,7 +29,6 @@ namespace ecommerce.application.depencyinjection
             services.AddScoped<IAuthentacionServies, Authentication>();
             services.AddScoped<ipaymentservies, paymentservies>();
             services.AddScoped<ICheckServies, CheckoutServies>();
-
 
 
             return services;

@@ -16,6 +16,8 @@ namespace ecommerce.application.mapping
             CreateMap<CreateUser, AppUser>();
             CreateMap<createcatogry, Catogry>();
             CreateMap<createproducts, Proudct>();
+            CreateMap<updatecatogry, Catogry>();
+            CreateMap<updateproducts, Proudct>();
             CreateMap<Catogry, GetCatogry>();
             CreateMap<Proudct, Getproudct>();
             CreateMap<payment, paymentdto>();

@@ -12,8 +12,8 @@ using ecomerce.infrsutractor.Data;
 namespace ecomerce.infrsutractor.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260422143449_test2")]
-    partial class test2
+    [Migration("20260609104932_test")]
+    partial class test
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -221,6 +221,51 @@ namespace ecomerce.infrsutractor.Migrations
                     b.ToTable("proudcts");
                 });
 
+            modelBuilder.Entity("ecomerce.domain.entity.cart.Achive", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("ProudctId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Qunatity")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("checkoutachives");
+                });
+
+            modelBuilder.Entity("ecomerce.domain.entity.cart.payment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("payment");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("11111111-1111-1111-1111-111111111111"),
+                            Name = "credit cread"
+                        });
+                });
+
             modelBuilder.Entity("ecomerce.domain.entity.identity.AppUser", b =>
                 {
                     b.Property<string>("Id")
@@ -307,6 +352,28 @@ namespace ecomerce.infrsutractor.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("refreshTokens");
+                });
+
+            modelBuilder.Entity("ecomerce.domain.entity.identity.rsetpassowerd", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<TimeOnly>("expierd")
+                        .HasColumnType("time");
+
+                    b.Property<string>("token")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("userid")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("rset");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

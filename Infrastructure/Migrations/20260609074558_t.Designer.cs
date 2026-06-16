@@ -12,8 +12,8 @@ using ecomerce.infrsutractor.Data;
 namespace ecomerce.infrsutractor.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260429154642_d")]
-    partial class d
+    [Migration("20260609074558_t")]
+    partial class t
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -352,6 +352,25 @@ namespace ecomerce.infrsutractor.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("refreshTokens");
+                });
+
+            modelBuilder.Entity("ecomerce.domain.entity.identity.rsetpassowerd", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("token")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("userid")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("rset");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
